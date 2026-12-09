@@ -1,4 +1,5 @@
 <?php
+require_once "auth.php";
 include 'koneksi.php';
 $sql = "select * from anggota";
 $hasil = mysqli_query($koneksi, $sql);
@@ -32,3 +33,7 @@ $jumlah = mysqli_num_rows($hasil);
     </tr>
     <?php } ?>
 </table>
+<form action="logout.php" method="POST" style="display:inline;"
+            onsubmit="return confirm('Yakin ingin logout?');">
+              <button type="submit">Logout</button>
+             </form>
